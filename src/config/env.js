@@ -57,6 +57,13 @@ const env = {
   logLevel: process.env.LOG_LEVEL || 'info',
 };
 
+// Public sub-path the app is served under (e.g. "/event-project" behind nginx).
+// Empty = served at domain root. Normalize to a leading slash, no trailing slash.
+let basePath = String(process.env.BASE_PATH || '').trim();
+if (basePath && !basePath.startsWith('/')) basePath = '/' + basePath;
+if (basePath.endsWith('/')) basePath = basePath.slice(0, -1);
+env.basePath = basePath;
+
 env.isProd = env.nodeEnv === 'production';
 env.paymentsEnabled = Boolean(env.razorpay.keyId && env.razorpay.keySecret);
 

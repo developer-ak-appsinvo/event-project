@@ -3,7 +3,7 @@
     <h1 class="hero__title">Admin dashboard</h1>
     <p class="hero__subtitle">Live overview of events, bookings, users and revenue.</p>
   </div>
-  <a href="/admin/events/new" class="btn btn--primary btn--pulse">+ Create event</a>
+  <a href="{{basePath}}/admin/events/new" class="btn btn--primary btn--pulse">+ Create event</a>
 </section>
 
 {{> flash error=error success=success}}
@@ -66,21 +66,21 @@
       <tbody>
         {{#each recentEvents}}
           <tr class="row-in" style="--delay: {{stagger @index}}">
-            <td><a class="link" href="/events/{{_id}}">{{title}}</a></td>
+            <td><a class="link" href="{{basePath}}/events/{{_id}}">{{title}}</a></td>
             <td>{{category}}</td>
             <td>{{> statusBadge status=status}}</td>
             <td>{{number bookedSeats}} / {{number totalSeats}}</td>
             <td>{{currency price}}</td>
             <td>{{formatDate startsAt}}</td>
             <td class="row-actions">
-              <a class="btn btn--ghost btn--sm" href="/admin/events/{{_id}}/edit">Edit</a>
-              <form method="POST" action="/admin/events/{{_id}}/delete" class="inline-form" onsubmit="return confirm('Delete or cancel this event?');">
+              <a class="btn btn--ghost btn--sm" href="{{basePath}}/admin/events/{{_id}}/edit">Edit</a>
+              <form method="POST" action="{{basePath}}/admin/events/{{_id}}/delete" class="inline-form" onsubmit="return confirm('Delete or cancel this event?');">
                 <button class="btn btn--danger btn--sm">Delete</button>
               </form>
             </td>
           </tr>
         {{else}}
-          <tr><td colspan="7" class="muted">No events yet. <a class="link" href="/admin/events/new">Create one</a>.</td></tr>
+          <tr><td colspan="7" class="muted">No events yet. <a class="link" href="{{basePath}}/admin/events/new">Create one</a>.</td></tr>
         {{/each}}
       </tbody>
     </table>
@@ -100,7 +100,7 @@
               <td>
                 {{#if user}}
                   <span class="user-cell">
-                    <span class="user-cell__av">{{#if user.avatar}}<img src="{{user.avatar}}" alt="{{user.name}}" />{{else}}{{#with user}}{{name.[0]}}{{/with}}{{/if}}</span>
+                    <span class="user-cell__av">{{#if user.avatar}}<img src="{{basePath}}{{user.avatar}}" alt="{{user.name}}" />{{else}}{{#with user}}{{name.[0]}}{{/with}}{{/if}}</span>
                     <span class="user-cell__meta"><strong>{{user.name}}</strong><span class="muted">{{user.email}}</span></span>
                   </span>
                 {{else}}—{{/if}}

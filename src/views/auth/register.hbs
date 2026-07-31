@@ -3,7 +3,7 @@
     <h1 class="auth__title">Create your account</h1>
     <p class="auth__sub">Join Eventify to start booking events in seconds.</p>
     {{> flash error=error}}
-    <form method="POST" action="/register" class="form">
+    <form method="POST" action="{{basePath}}/register" class="form">
       <label class="field">
         <span class="field__label">Full name</span>
         <input class="input" type="text" name="name" value="{{values.name}}" required autofocus placeholder="Jane Doe" />
@@ -22,6 +22,6 @@
       </label>
       <button type="submit" class="btn btn--primary btn--block">Sign up</button>
     </form>
-    <p class="auth__foot">Already have an account? <a href="/login">Log in</a></p>
+    <p class="auth__foot">Already have an account? <a href="{{basePath}}/login">Log in</a></p>
   </div>
 </div>

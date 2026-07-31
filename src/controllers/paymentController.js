@@ -124,7 +124,7 @@ const startBooking = asyncHandler(async (req, res) => {
     orderId: order.id,
     amountMinor: order.amount,
     payCurrency: razorpay.currency,
-    callbackUrl: `${req.protocol}://${req.get('host')}/payments/callback?bookingId=${booking._id}`,
+    callbackUrl: `${req.protocol}://${req.get('host')}${env.basePath}/payments/callback?bookingId=${booking._id}`,
     prefill: { name: req.user.name, email: req.user.email },
   });
 });

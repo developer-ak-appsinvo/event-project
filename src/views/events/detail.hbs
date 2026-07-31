@@ -1,10 +1,10 @@
-<a href="/events" class="back-link reveal">← Back to events</a>
+<a href="{{basePath}}/events" class="back-link reveal">← Back to events</a>
 
 {{#if isAdmin}}
   <div class="admin-bar reveal">
     <span class="admin-bar__tag">Admin</span>
-    <a href="/admin/events/{{event._id}}/edit" class="btn btn--ghost btn--sm">✏️ Edit event</a>
-    <form method="POST" action="/admin/events/{{event._id}}/delete" class="inline-form" onsubmit="return confirm('Delete or cancel this event?');">
+    <a href="{{basePath}}/admin/events/{{event._id}}/edit" class="btn btn--ghost btn--sm">✏️ Edit event</a>
+    <form method="POST" action="{{basePath}}/admin/events/{{event._id}}/delete" class="inline-form" onsubmit="return confirm('Delete or cancel this event?');">
       <button class="btn btn--danger btn--sm">🗑 Delete</button>
     </form>
   </div>
@@ -14,7 +14,7 @@
 
 <section class="detail reveal">
   {{#if event.image}}
-    <div class="detail__media"><img src="{{event.image}}" alt="{{event.title}}" /></div>
+    <div class="detail__media"><img src="{{basePath}}{{event.image}}" alt="{{event.title}}" /></div>
   {{/if}}
   <div class="detail__head">
     <div>
@@ -46,14 +46,14 @@
 
   {{#if bookable}}
     {{#if user}}
-      <form class="book-form" method="POST" action="/events/{{event._id}}/book">
+      <form class="book-form" method="POST" action="{{basePath}}/events/{{event._id}}/book">
         <label class="book-form__label" for="seats">Seats</label>
         <input id="seats" type="number" name="seats" min="1" max="{{event.availableSeats}}" value="1" class="input input--sm" data-price="{{event.price}}" />
         <span class="book-total" id="bookTotal">{{currency event.price}}</span>
         <button type="submit" class="btn btn--primary btn--pulse">Book now</button>
       </form>
     {{else}}
-      <a href="/login?redirect=/events/{{event._id}}" class="btn btn--primary btn--pulse">Log in to book</a>
+      <a href="{{basePath}}/login?redirect=/events/{{event._id}}" class="btn btn--primary btn--pulse">Log in to book</a>
     {{/if}}
   {{else}}
     <div class="soldout">This event is not available for booking.</div>

@@ -1,4 +1,4 @@
-<a href="/admin" class="back-link reveal">← Back to dashboard</a>
+<a href="{{basePath}}/admin" class="back-link reveal">← Back to dashboard</a>
 
 <div class="auth reveal">
   <div class="auth__card auth__card--wide">
@@ -7,7 +7,7 @@
 
     {{> flash error=error}}
 
-    <form method="POST" action="{{action}}" class="form" enctype="multipart/form-data">
+    <form method="POST" action="{{basePath}}{{action}}" class="form" enctype="multipart/form-data">
       <label class="field">
         <span class="field__label">Title</span>
         <input class="input" type="text" name="title" value="{{values.title}}" required minlength="3" placeholder="Tech Conference 2026" />
@@ -21,7 +21,7 @@
       <label class="field">
         <span class="field__label">Event image {{#if (eq mode 'edit')}}(leave empty to keep current){{else}}(optional){{/if}}</span>
         {{#if values.image}}
-          <img src="{{values.image}}" alt="Current image" class="img-preview" />
+          <img src="{{basePath}}{{values.image}}" alt="Current image" class="img-preview" />
         {{/if}}
         <input class="input input--file" type="file" name="image" accept="image/png,image/jpeg,image/webp,image/gif" />
         <span class="field__hint">JPG, PNG, WEBP or GIF · up to 3 MB</span>
@@ -70,7 +70,7 @@
 
       <div class="form-actions">
         <button type="submit" class="btn btn--primary">{{#if (eq mode 'edit')}}Save changes{{else}}Create event{{/if}}</button>
-        <a href="/admin" class="btn btn--ghost">Cancel</a>
+        <a href="{{basePath}}/admin" class="btn btn--ghost">Cancel</a>
       </div>
     </form>
   </div>

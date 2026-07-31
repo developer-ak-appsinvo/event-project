@@ -15,7 +15,7 @@
         {{#each bookings}}
           <tr style="--delay: {{stagger @index}}" class="row-in">
             <td>
-              {{#if event}}<a class="link" href="/events/{{event._id}}">{{event.title}}</a>{{else}}<em>Removed event</em>{{/if}}
+              {{#if event}}<a class="link" href="{{basePath}}/events/{{event._id}}">{{event.title}}</a>{{else}}<em>Removed event</em>{{/if}}
               <div class="muted">{{#if event}}{{event.venue}}{{/if}}</div>
             </td>
             <td>{{#if event}}{{formatDate event.startsAt}}{{else}}—{{/if}}</td>
@@ -25,9 +25,9 @@
             <td>{{> statusBadge status=status}}</td>
             <td class="row-actions">
               {{#if (eq status 'confirmed')}}
-                <a class="btn btn--ghost btn--sm" href="/bookings/{{_id}}/confirmation">Ticket</a>
-                <a class="btn btn--ghost btn--sm" href="/bookings/{{_id}}/ticket.pdf">PDF</a>
-                <form method="POST" action="/bookings/{{_id}}/cancel" class="inline-form" onsubmit="return confirm('Cancel this booking?');">
+                <a class="btn btn--ghost btn--sm" href="{{basePath}}/bookings/{{_id}}/confirmation">Ticket</a>
+                <a class="btn btn--ghost btn--sm" href="{{basePath}}/bookings/{{_id}}/ticket.pdf">PDF</a>
+                <form method="POST" action="{{basePath}}/bookings/{{_id}}/cancel" class="inline-form" onsubmit="return confirm('Cancel this booking?');">
                   <button class="btn btn--danger btn--sm">Cancel</button>
                 </form>
               {{else if (eq status 'pending')}}
@@ -44,9 +44,9 @@
 
   {{#if (gt meta.totalPages 1)}}
   <nav class="pagination reveal">
-    {{#if prevPage}}<a class="page-btn" href="/bookings?page={{prevPage}}">← Prev</a>{{else}}<span class="page-btn is-disabled">← Prev</span>{{/if}}
+    {{#if prevPage}}<a class="page-btn" href="{{basePath}}/bookings?page={{prevPage}}">← Prev</a>{{else}}<span class="page-btn is-disabled">← Prev</span>{{/if}}
     <span class="page-info">Page {{meta.page}} of {{meta.totalPages}}</span>
-    {{#if nextPage}}<a class="page-btn" href="/bookings?page={{nextPage}}">Next →</a>{{else}}<span class="page-btn is-disabled">Next →</span>{{/if}}
+    {{#if nextPage}}<a class="page-btn" href="{{basePath}}/bookings?page={{nextPage}}">Next →</a>{{else}}<span class="page-btn is-disabled">Next →</span>{{/if}}
   </nav>
   {{/if}}
 {{else}}
@@ -54,6 +54,6 @@
     <div class="empty__art">🎟️</div>
     <h3>No bookings yet</h3>
     <p>Browse events and reserve your first seat.</p>
-    <a href="/events" class="btn btn--primary">Explore events</a>
+    <a href="{{basePath}}/events" class="btn btn--primary">Explore events</a>
   </div>
 {{/if}}

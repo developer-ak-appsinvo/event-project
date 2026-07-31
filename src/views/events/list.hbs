@@ -3,7 +3,7 @@
   <p class="hero__subtitle">{{number total}} event(s) waiting for you. Filter, explore, and grab your seats.</p>
 </section>
 
-<form class="filters reveal" method="GET" action="/events">
+<form class="filters reveal" method="GET" action="{{basePath}}/events">
   <div class="filters__group">
     <input type="text" name="search" value="{{filters.search}}" placeholder="Search by title…" class="input" />
   </div>
@@ -24,20 +24,20 @@
     </select>
   </div>
   <button type="submit" class="btn btn--primary">Apply</button>
-  <a href="/events" class="btn btn--ghost">Reset</a>
+  <a href="{{basePath}}/events" class="btn btn--ghost">Reset</a>
 </form>
 
 {{#if events.length}}
   <div class="grid">
     {{#each events}}
       <article class="card reveal" style="--delay: {{stagger @index}}">
-        <a href="/events/{{_id}}" class="card__media {{#unless image}}card__media--empty{{/unless}}">
-          {{#if image}}<img src="{{image}}" alt="{{title}}" loading="lazy" />{{else}}<span class="card__media-ico">🎟️</span>{{/if}}
+        <a href="{{basePath}}/events/{{_id}}" class="card__media {{#unless image}}card__media--empty{{/unless}}">
+          {{#if image}}<img src="{{basePath}}{{image}}" alt="{{title}}" loading="lazy" />{{else}}<span class="card__media-ico">🎟️</span>{{/if}}
         </a>
         <div class="card__top">
           <span class="badge badge--cat">{{category}}</span>
           <span class="card__top-right">
-            {{#if ../isAdmin}}<a href="/admin/events/{{_id}}/edit" class="card__edit" title="Edit event">✏️</a>{{/if}}
+            {{#if ../isAdmin}}<a href="{{basePath}}/admin/events/{{_id}}/edit" class="card__edit" title="Edit event">✏️</a>{{/if}}
             {{> statusBadge status=status}}
           </span>
         </div>
@@ -53,7 +53,7 @@
         </div>
         <div class="card__foot">
           <span class="seats-left">{{number availableSeats}} / {{number totalSeats}} seats left</span>
-          <a href="/events/{{_id}}" class="btn btn--primary btn--sm">View</a>
+          <a href="{{basePath}}/events/{{_id}}" class="btn btn--primary btn--sm">View</a>
         </div>
       </article>
     {{/each}}
@@ -62,11 +62,11 @@
   {{#if (gt meta.totalPages 1)}}
   <nav class="pagination reveal" aria-label="Pagination">
     {{#if prevPage}}
-      <a class="page-btn" href="/events?page={{prevPage}}&search={{filters.search}}&category={{filters.category}}&status={{filters.status}}">← Prev</a>
+      <a class="page-btn" href="{{basePath}}/events?page={{prevPage}}&search={{filters.search}}&category={{filters.category}}&status={{filters.status}}">← Prev</a>
     {{else}}<span class="page-btn is-disabled">← Prev</span>{{/if}}
     <span class="page-info">Page {{meta.page}} of {{meta.totalPages}}</span>
     {{#if nextPage}}
-      <a class="page-btn" href="/events?page={{nextPage}}&search={{filters.search}}&category={{filters.category}}&status={{filters.status}}">Next →</a>
+      <a class="page-btn" href="{{basePath}}/events?page={{nextPage}}&search={{filters.search}}&category={{filters.category}}&status={{filters.status}}">Next →</a>
     {{else}}<span class="page-btn is-disabled">Next →</span>{{/if}}
   </nav>
   {{/if}}

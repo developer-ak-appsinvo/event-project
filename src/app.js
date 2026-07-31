@@ -46,6 +46,9 @@ app.engine(
 app.set('view engine', 'hbs');
 app.set('views', path.join(__dirname, 'views'));
 
+// Expose the public sub-path prefix to all templates ({{basePath}}).
+app.locals.basePath = env.basePath;
+
 // ── Security headers ─────────────────────────────────────────────
 // Relax CSP a little so inline entrance animations / count-up script and the
 // Google Fonts stylesheet used by the views can run.
@@ -73,6 +76,21 @@ app.use(cors({ origin: corsOrigins, credentials: true }));
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
+
+// Auto-prefix internal redirects with basePath so the app works under a sub-path
+// (e.g. /event-project) without changing every res.redirect() call.
+if (env.basePath) {
+  app.use((_req, res, next) => {
+    const original = res.redirect.bind(res);
+    res.redirect = (url) => {
+      if (typeof url === 'string' && url.startsWith('/') && !url.startsWith('//') && !url.startsWith(env.basePath + '/')) {
+        url = env.basePath + url;
+      }
+      return original(url);
+    };
+    next();
+  });
+}
 
 // ── NoSQL injection sanitization ─────────────────────────────────
 app.use(mongoSanitize());

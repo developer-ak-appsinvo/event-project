@@ -1,5 +1,7 @@
 'use strict';
 
+const env = require('../config/env');
+
 /**
  * Handlebars template helpers used across the server-rendered views.
  */
@@ -17,6 +19,10 @@ const cmp = (test) => function (...args) {
 };
 
 const helpers = {
+  // Public sub-path prefix — a HELPER (not data) so it resolves in ANY context,
+  // including inside {{#each}} loops where a data variable would be shadowed.
+  basePath: () => env.basePath,
+
   // Comparisons (block-safe)
   eq: cmp((a, b) => a === b),
   ne: cmp((a, b) => a !== b),

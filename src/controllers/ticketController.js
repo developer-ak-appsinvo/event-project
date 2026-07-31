@@ -13,7 +13,7 @@ const Booking = require('../models/Booking');
 
 // Short human-friendly reference from an ObjectId.
 const ref = (id) => String(id).slice(-8).toUpperCase();
-const verifyUrl = (req, id) => `${req.protocol}://${req.get('host')}/verify/${id}`;
+const verifyUrl = (req, id) => `${req.protocol}://${req.get('host')}${env.basePath}/verify/${id}`;
 
 function loadOwnedBooking(req) {
   if (!mongoose.isValidObjectId(req.params.id)) return null;

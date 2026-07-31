@@ -3,7 +3,7 @@
     <h1 class="auth__title">Welcome back</h1>
     <p class="auth__sub">Log in to book events and manage your reservations.</p>
     {{> flash error=error}}
-    <form method="POST" action="/login" class="form">
+    <form method="POST" action="{{basePath}}/login" class="form">
       <input type="hidden" name="redirect" value="{{redirect}}" />
       <label class="field">
         <span class="field__label">Email</span>
@@ -15,6 +15,6 @@
       </label>
       <button type="submit" class="btn btn--primary btn--block">Log in</button>
     </form>
-    <p class="auth__foot">New here? <a href="/register">Create an account</a></p>
+    <p class="auth__foot">New here? <a href="{{basePath}}/register">Create an account</a></p>
   </div>
 </div>

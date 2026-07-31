@@ -26,13 +26,13 @@
     data-callback="{{callbackUrl}}"
     hidden></div>
 
-  <form id="verifyForm" method="POST" action="/bookings/verify">
+  <form id="verifyForm" method="POST" action="{{basePath}}/bookings/verify">
     <input type="hidden" name="bookingId" value="{{booking._id}}" />
     <input type="hidden" name="razorpay_order_id" />
     <input type="hidden" name="razorpay_payment_id" />
     <input type="hidden" name="razorpay_signature" />
   </form>
-  <form id="dismissForm" method="POST" action="/bookings/{{booking._id}}/payment-cancelled"></form>
+  <form id="dismissForm" method="POST" action="{{basePath}}/bookings/{{booking._id}}/payment-cancelled"></form>
 </section>
 
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>

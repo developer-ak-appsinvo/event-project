@@ -9,7 +9,7 @@
   <div class="panel reveal profile-card">
     <div class="profile-id">
       <span class="profile-avatar {{#if (eq profileUser.role 'admin')}}avatar--admin{{/if}}">
-        {{#if profileUser.avatar}}<img src="{{profileUser.avatar}}" alt="{{profileUser.name}}" />{{else}}{{#with profileUser}}{{name.[0]}}{{/with}}{{/if}}
+        {{#if profileUser.avatar}}<img src="{{basePath}}{{profileUser.avatar}}" alt="{{profileUser.name}}" />{{else}}{{#with profileUser}}{{name.[0]}}{{/with}}{{/if}}
       </span>
       <div>
         <h2 class="profile-name">{{profileUser.name}}</h2>
@@ -29,7 +29,7 @@
       <li><span>Account</span><strong>{{#if profileUser.isActive}}Active{{else}}Inactive{{/if}}</strong></li>
     </ul>
 
-    <form method="POST" action="/profile/avatar" enctype="multipart/form-data" class="form">
+    <form method="POST" action="{{basePath}}/profile/avatar" enctype="multipart/form-data" class="form">
       <label class="field">
         <span class="field__label">Update profile photo</span>
         <input class="input input--file" type="file" name="avatar" accept="image/png,image/jpeg,image/webp" required />
@@ -40,7 +40,7 @@
 
   <div class="panel reveal">
     <h3 class="panel__title">Change password</h3>
-    <form method="POST" action="/profile/password" class="form">
+    <form method="POST" action="{{basePath}}/profile/password" class="form">
       <label class="field">
         <span class="field__label">Current password</span>
         <input class="input" type="password" name="currentPassword" required />

@@ -24,9 +24,9 @@
 
   <div class="confirm__actions">
     {{#if canDownload}}
-      <a href="/bookings/{{booking._id}}/ticket.pdf" class="btn btn--primary">⬇ Download PDF ticket</a>
+      <a href="{{basePath}}/bookings/{{booking._id}}/ticket.pdf" class="btn btn--primary">⬇ Download PDF ticket</a>
     {{/if}}
-    <a href="/bookings" class="btn btn--ghost">My bookings</a>
-    <a href="/events" class="btn btn--ghost">Browse more</a>
+    <a href="{{basePath}}/bookings" class="btn btn--ghost">My bookings</a>
+    <a href="{{basePath}}/events" class="btn btn--ghost">Browse more</a>
   </div>
 </section>
