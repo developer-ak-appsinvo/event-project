@@ -1,0 +1,16 @@
+<section class="verifypage reveal">
+  <div class="verifypage__icon {{#if valid}}ok{{else}}bad{{/if}}">{{#if valid}}✓{{else}}✕{{/if}}</div>
+  <h1 class="verifypage__title">{{#if valid}}Valid ticket{{else}}Not valid{{/if}}</h1>
+  <p class="verifypage__msg">{{message}}</p>
+  {{#if booking}}
+    <div class="verifypage__card">
+      <div class="pay__row"><span>Reference</span><strong>#{{reference}}</strong></div>
+      <div class="pay__row"><span>Event</span><strong>{{booking.event.title}}</strong></div>
+      <div class="pay__row"><span>Venue</span><strong>{{booking.event.venue}}</strong></div>
+      <div class="pay__row"><span>When</span><strong>{{formatDateTime booking.event.startsAt}}</strong></div>
+      <div class="pay__row"><span>Seats</span><strong>{{booking.seats}}</strong></div>
+      <div class="pay__row"><span>Status</span>{{> statusBadge status=booking.status}}</div>
+    </div>
+  {{/if}}
+  <a href="/events" class="btn btn--ghost">Back to events</a>
+</section>

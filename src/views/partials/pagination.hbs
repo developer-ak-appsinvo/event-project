@@ -1,0 +1,17 @@
+{{#if meta}}
+  {{#if (gt meta.totalPages 1)}}
+  <nav class="pagination" aria-label="Pagination">
+    {{#if prevPage}}
+      <a class="page-btn" href="{{basePath}}?page={{prevPage}}{{queryTail}}">← Prev</a>
+    {{else}}
+      <span class="page-btn is-disabled">← Prev</span>
+    {{/if}}
+    <span class="page-info">Page {{meta.page}} of {{meta.totalPages}}</span>
+    {{#if nextPage}}
+      <a class="page-btn" href="{{basePath}}?page={{nextPage}}{{queryTail}}">Next →</a>
+    {{else}}
+      <span class="page-btn is-disabled">Next →</span>
+    {{/if}}
+  </nav>
+  {{/if}}
+{{/if}}

@@ -1,0 +1,72 @@
+<section class="pay reveal">
+  <h1 class="pay__title">Complete your payment</h1>
+  <p class="pay__sub">You're almost there — confirm payment to lock in your seats.</p>
+
+  <div class="pay__card">
+    <div class="pay__row"><span>Event</span><strong>{{event.title}}</strong></div>
+    <div class="pay__row"><span>Venue</span><strong>{{event.venue}}</strong></div>
+    <div class="pay__row"><span>When</span><strong>{{formatDateTime event.startsAt}}</strong></div>
+    <div class="pay__row"><span>Seats</span><strong>{{seats}}</strong></div>
+    <div class="pay__row pay__row--total"><span>Total</span><strong>{{currency totalPrice}}</strong></div>
+  </div>
+
+  <button id="payBtn" class="btn btn--primary btn--pulse btn--block">Pay {{currency totalPrice}}</button>
+  <p class="pay__note">Secured by Razorpay. Your seats are held while you pay.</p>
+
+  <!-- Data for the checkout script (attribute context is auto-escaped) -->
+  <div id="rzpData"
+    data-key="{{keyId}}"
+    data-amount="{{amountMinor}}"
+    data-currency="{{payCurrency}}"
+    data-order="{{orderId}}"
+    data-title="{{event.title}}"
+    data-name="{{prefill.name}}"
+    data-email="{{prefill.email}}"
+    data-booking="{{booking._id}}"
+    data-callback="{{callbackUrl}}"
+    hidden></div>
+
+  <form id="verifyForm" method="POST" action="/bookings/verify">
+    <input type="hidden" name="bookingId" value="{{booking._id}}" />
+    <input type="hidden" name="razorpay_order_id" />
+    <input type="hidden" name="razorpay_payment_id" />
+    <input type="hidden" name="razorpay_signature" />
+  </form>
+  <form id="dismissForm" method="POST" action="/bookings/{{booking._id}}/payment-cancelled"></form>
+</section>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+  (function () {
+    var d = document.getElementById('rzpData').dataset;
+    var options = {
+      key: d.key,
+      amount: parseInt(d.amount, 10),
+      currency: d.currency,
+      order_id: d.order,
+      name: 'Eventify',
+      description: d.title,
+      prefill: { name: d.name, email: d.email },
+      theme: { color: '#7c5cff' },
+      // Redirect mode: after payment Razorpay sends the browser to callback_url,
+      // which finalizes the booking and returns to the confirmation page.
+      callback_url: d.callback,
+      redirect: true,
+      modal: {
+        ondismiss: function () { document.getElementById('dismissForm').submit(); }
+      }
+    };
+    var rzp = new Razorpay(options);
+
+    // Return to the site if the payment fails.
+    rzp.on('payment.failed', function () {
+      document.getElementById('dismissForm').submit();
+    });
+
+    // Open ONLY on a user click. Auto-opening on load makes some browsers spawn
+    // a detached popup and breaks the success handler, so we require a gesture.
+    document.getElementById('payBtn').addEventListener('click', function () {
+      rzp.open();
+    });
+  })();
+</script>

@@ -1,0 +1,13 @@
+node_modules/
+.env
+logs/
+*.log
+coverage/
+.DS_Store
+npm-debug.log*
+
+# Uploaded event images (keep the folder, ignore contents)
+src/public/uploads/*
+!src/public/uploads/.gitkeep
+
+.vercel

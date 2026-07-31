@@ -1,0 +1,142 @@
+<section class="hero hero--sm reveal hero--row">
+  <div>
+    <h1 class="hero__title">Admin dashboard</h1>
+    <p class="hero__subtitle">Live overview of events, bookings, users and revenue.</p>
+  </div>
+  <a href="/admin/events/new" class="btn btn--primary btn--pulse">+ Create event</a>
+</section>
+
+{{> flash error=error success=success}}
+
+<!-- Animated stat cards (numbers count up via JS) -->
+<div class="stats">
+  <div class="stat reveal" style="--delay:0ms">
+    <span class="stat__label">Total events</span>
+    <span class="stat__num" data-count="{{stats.totalEvents}}">0</span>
+  </div>
+  <div class="stat reveal" style="--delay:70ms">
+    <span class="stat__label">Total users</span>
+    <span class="stat__num" data-count="{{stats.totalUsers}}">0</span>
+  </div>
+  <div class="stat reveal" style="--delay:140ms">
+    <span class="stat__label">Bookings</span>
+    <span class="stat__num" data-count="{{stats.totalBookings}}">0</span>
+    <span class="stat__hint">{{number stats.confirmedBookings}} confirmed · {{number stats.cancelledBookings}} cancelled</span>
+  </div>
+  <div class="stat stat--accent reveal" style="--delay:210ms">
+    <span class="stat__label">Revenue</span>
+    <span class="stat__num" data-count="{{stats.revenue}}" data-money="1">$0</span>
+  </div>
+</div>
+
+<div class="panel-grid">
+  <!-- Occupancy gauge -->
+  <div class="panel reveal">
+    <h3 class="panel__title">Seat occupancy</h3>
+    <div class="gauge" style="--pct: {{stats.occupancyPct}}">
+      <div class="gauge__ring"></div>
+      <div class="gauge__center">
+        <span class="gauge__num" data-count="{{stats.occupancyPct}}" data-suffix="%">0%</span>
+        <span class="gauge__lbl">{{number stats.bookedSeats}} / {{number stats.totalSeats}} seats</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Events by status -->
+  <div class="panel reveal">
+    <h3 class="panel__title">Events by status</h3>
+    <ul class="bars">
+      {{#each statusBreakdown}}
+        <li class="bar-row">
+          <span class="bar-row__k">{{> statusBadge status=status}}</span>
+          <span class="bar-track"><span class="bar-fill {{statusClass status}}" style="--w: {{count}}" data-count="{{count}}"></span></span>
+          <span class="bar-row__v">{{number count}}</span>
+        </li>
+      {{/each}}
+    </ul>
+  </div>
+</div>
+
+<!-- Recent events -->
+<div class="panel reveal">
+  <h3 class="panel__title">Recent events</h3>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Seats</th><th>Price</th><th>Starts</th><th>Actions</th></tr></thead>
+      <tbody>
+        {{#each recentEvents}}
+          <tr class="row-in" style="--delay: {{stagger @index}}">
+            <td><a class="link" href="/events/{{_id}}">{{title}}</a></td>
+            <td>{{category}}</td>
+            <td>{{> statusBadge status=status}}</td>
+            <td>{{number bookedSeats}} / {{number totalSeats}}</td>
+            <td>{{currency price}}</td>
+            <td>{{formatDate startsAt}}</td>
+            <td class="row-actions">
+              <a class="btn btn--ghost btn--sm" href="/admin/events/{{_id}}/edit">Edit</a>
+              <form method="POST" action="/admin/events/{{_id}}/delete" class="inline-form" onsubmit="return confirm('Delete or cancel this event?');">
+                <button class="btn btn--danger btn--sm">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {{else}}
+          <tr><td colspan="7" class="muted">No events yet. <a class="link" href="/admin/events/new">Create one</a>.</td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="panel-grid">
+  <!-- Recent bookings -->
+  <div class="panel reveal">
+    <h3 class="panel__title">Recent bookings</h3>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>User</th><th>Event</th><th>Seats</th><th>Total</th><th>Status</th></tr></thead>
+        <tbody>
+          {{#each recentBookings}}
+            <tr class="row-in" style="--delay: {{stagger @index}}">
+              <td>
+                {{#if user}}
+                  <span class="user-cell">
+                    <span class="user-cell__av">{{#if user.avatar}}<img src="{{user.avatar}}" alt="{{user.name}}" />{{else}}{{#with user}}{{name.[0]}}{{/with}}{{/if}}</span>
+                    <span class="user-cell__meta"><strong>{{user.name}}</strong><span class="muted">{{user.email}}</span></span>
+                  </span>
+                {{else}}—{{/if}}
+              </td>
+              <td>{{#if event}}{{event.title}}{{else}}—{{/if}}</td>
+              <td>{{seats}}</td>
+              <td>{{currency totalPrice}}</td>
+              <td>{{> statusBadge status=status}}</td>
+            </tr>
+          {{else}}
+            <tr><td colspan="5" class="muted">No bookings yet.</td></tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Recent users -->
+  <div class="panel reveal">
+    <h3 class="panel__title">Recent users</h3>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Active</th></tr></thead>
+        <tbody>
+          {{#each recentUsers}}
+            <tr class="row-in" style="--delay: {{stagger @index}}">
+              <td>{{name}}</td>
+              <td class="muted">{{email}}</td>
+              <td><span class="badge {{#if (eq role 'admin')}}badge--admin{{else}}badge--cat{{/if}}">{{role}}</span></td>
+              <td>{{#if isActive}}<span class="dot dot--on"></span>Active{{else}}<span class="dot dot--off"></span>Inactive{{/if}}</td>
+            </tr>
+          {{else}}
+            <tr><td colspan="4" class="muted">No users yet.</td></tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

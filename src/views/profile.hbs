@@ -1,0 +1,59 @@
+<section class="hero hero--sm reveal">
+  <h1 class="hero__title">My profile</h1>
+  <p class="hero__subtitle">Manage your account details and security.</p>
+</section>
+
+{{> flash error=error success=success}}
+
+<div class="profile-grid">
+  <div class="panel reveal profile-card">
+    <div class="profile-id">
+      <span class="profile-avatar {{#if (eq profileUser.role 'admin')}}avatar--admin{{/if}}">
+        {{#if profileUser.avatar}}<img src="{{profileUser.avatar}}" alt="{{profileUser.name}}" />{{else}}{{#with profileUser}}{{name.[0]}}{{/with}}{{/if}}
+      </span>
+      <div>
+        <h2 class="profile-name">{{profileUser.name}}</h2>
+        <p class="muted">{{profileUser.email}}</p>
+        {{#if (eq profileUser.role 'admin')}}
+          <span class="role-pill role-pill--admin">★ Admin</span>
+        {{else}}
+          <span class="role-pill role-pill--user">User</span>
+        {{/if}}
+      </div>
+    </div>
+
+    <ul class="profile-facts">
+      <li><span>Member since</span><strong>{{formatDate profileUser.createdAt}}</strong></li>
+      <li><span>Total bookings</span><strong>{{number stats.totalBookings}}</strong></li>
+      <li><span>Confirmed</span><strong>{{number stats.confirmedBookings}}</strong></li>
+      <li><span>Account</span><strong>{{#if profileUser.isActive}}Active{{else}}Inactive{{/if}}</strong></li>
+    </ul>
+
+    <form method="POST" action="/profile/avatar" enctype="multipart/form-data" class="form">
+      <label class="field">
+        <span class="field__label">Update profile photo</span>
+        <input class="input input--file" type="file" name="avatar" accept="image/png,image/jpeg,image/webp" required />
+      </label>
+      <button class="btn btn--ghost btn--sm">Upload photo</button>
+    </form>
+  </div>
+
+  <div class="panel reveal">
+    <h3 class="panel__title">Change password</h3>
+    <form method="POST" action="/profile/password" class="form">
+      <label class="field">
+        <span class="field__label">Current password</span>
+        <input class="input" type="password" name="currentPassword" required />
+      </label>
+      <label class="field">
+        <span class="field__label">New password</span>
+        <input class="input" type="password" name="newPassword" minlength="6" required placeholder="At least 6 characters" />
+      </label>
+      <label class="field">
+        <span class="field__label">Confirm new password</span>
+        <input class="input" type="password" name="confirmPassword" minlength="6" required />
+      </label>
+      <button class="btn btn--primary">Update password</button>
+    </form>
+  </div>
+</div>

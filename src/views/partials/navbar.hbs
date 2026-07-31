@@ -1,0 +1,33 @@
+<header class="navbar">
+  <div class="navbar__inner container">
+    <a href="/events" class="brand">
+      <span class="brand__mark">E</span>
+      <span class="brand__text">Eventify</span>
+    </a>
+    <nav class="nav-links">
+      <a href="/events" class="nav-link {{#if (eq currentPath '/events')}}is-active{{/if}}">Events</a>
+      {{#if user}}
+        <a href="/bookings" class="nav-link {{#if (eq currentPath '/bookings')}}is-active{{/if}}">My Bookings</a>
+        {{#if isAdmin}}
+          <a href="/admin" class="nav-link nav-link--admin {{#if (eq currentPath '/admin')}}is-active{{/if}}">Dashboard</a>
+          <a href="/admin/events/new" class="btn btn--primary btn--sm">+ New event</a>
+        {{/if}}
+        <span class="nav-user {{#if isAdmin}}nav-user--admin{{/if}}" title="{{user.email}} · {{user.role}}">
+          <a href="/profile" class="avatar {{#if isAdmin}}avatar--admin{{/if}}" title="View profile">{{#if user.avatar}}<img src="{{user.avatar}}" alt="{{user.name}}" />{{else}}{{#with user}}{{name.[0]}}{{/with}}{{/if}}</a>
+          <span class="nav-user__meta">
+            <a class="nav-user__name" href="/profile">{{user.name}}</a>
+            {{#if isAdmin}}
+              <span class="role-pill role-pill--admin">★ Admin</span>
+            {{/if}}
+          </span>
+        </span>
+        <form action="/logout" method="POST" class="inline-form">
+          <button type="submit" class="btn btn--ghost btn--sm">Log out</button>
+        </form>
+      {{else}}
+        <a href="/login" class="nav-link">Log in</a>
+        <a href="/register" class="btn btn--primary btn--sm">Sign up</a>
+      {{/if}}
+    </nav>
+  </div>
+</header>

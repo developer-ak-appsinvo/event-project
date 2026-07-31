@@ -1,0 +1,61 @@
+<a href="/events" class="back-link reveal">← Back to events</a>
+
+{{#if isAdmin}}
+  <div class="admin-bar reveal">
+    <span class="admin-bar__tag">Admin</span>
+    <a href="/admin/events/{{event._id}}/edit" class="btn btn--ghost btn--sm">✏️ Edit event</a>
+    <form method="POST" action="/admin/events/{{event._id}}/delete" class="inline-form" onsubmit="return confirm('Delete or cancel this event?');">
+      <button class="btn btn--danger btn--sm">🗑 Delete</button>
+    </form>
+  </div>
+{{/if}}
+
+{{> flash error=error success=success}}
+
+<section class="detail reveal">
+  {{#if event.image}}
+    <div class="detail__media"><img src="{{event.image}}" alt="{{event.title}}" /></div>
+  {{/if}}
+  <div class="detail__head">
+    <div>
+      <div class="detail__badges">
+        <span class="badge badge--cat">{{event.category}}</span>
+        {{> statusBadge status=event.status}}
+      </div>
+      <h1 class="detail__title">{{event.title}}</h1>
+    </div>
+    <div class="detail__price">
+      <span class="detail__price-num">{{currency event.price}}</span>
+      <span class="detail__price-lbl">per seat</span>
+    </div>
+  </div>
+
+  <p class="detail__desc">{{event.description}}</p>
+
+  <div class="detail__facts">
+    <div class="fact"><span class="fact__k">Starts</span><span class="fact__v">{{formatDateTime event.startsAt}}</span></div>
+    <div class="fact"><span class="fact__k">Ends</span><span class="fact__v">{{formatDateTime event.endsAt}}</span></div>
+    <div class="fact"><span class="fact__k">Venue</span><span class="fact__v">{{event.venue}}</span></div>
+    <div class="fact"><span class="fact__k">Organizer</span><span class="fact__v">{{#if event.createdBy}}{{event.createdBy.name}}{{else}}—{{/if}}</span></div>
+  </div>
+
+  <div class="seatbar seatbar--lg" title="{{event.availableSeats}} of {{event.totalSeats}} left">
+    <div class="seatbar__fill" style="--pct: {{occupancy event.bookedSeats event.totalSeats}}%"></div>
+  </div>
+  <p class="seats-note"><strong>{{number event.availableSeats}}</strong> of {{number event.totalSeats}} seats available</p>
+
+  {{#if bookable}}
+    {{#if user}}
+      <form class="book-form" method="POST" action="/events/{{event._id}}/book">
+        <label class="book-form__label" for="seats">Seats</label>
+        <input id="seats" type="number" name="seats" min="1" max="{{event.availableSeats}}" value="1" class="input input--sm" data-price="{{event.price}}" />
+        <span class="book-total" id="bookTotal">{{currency event.price}}</span>
+        <button type="submit" class="btn btn--primary btn--pulse">Book now</button>
+      </form>
+    {{else}}
+      <a href="/login?redirect=/events/{{event._id}}" class="btn btn--primary btn--pulse">Log in to book</a>
+    {{/if}}
+  {{else}}
+    <div class="soldout">This event is not available for booking.</div>
+  {{/if}}
+</section>

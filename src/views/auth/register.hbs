@@ -1,0 +1,27 @@
+<div class="auth reveal">
+  <div class="auth__card">
+    <h1 class="auth__title">Create your account</h1>
+    <p class="auth__sub">Join Eventify to start booking events in seconds.</p>
+    {{> flash error=error}}
+    <form method="POST" action="/register" class="form">
+      <label class="field">
+        <span class="field__label">Full name</span>
+        <input class="input" type="text" name="name" value="{{values.name}}" required autofocus placeholder="Jane Doe" />
+      </label>
+      <label class="field">
+        <span class="field__label">Email</span>
+        <input class="input" type="email" name="email" value="{{values.email}}" required placeholder="you@example.com" />
+      </label>
+      <label class="field">
+        <span class="field__label">Password</span>
+        <input class="input" type="password" name="password" minlength="6" required placeholder="At least 6 characters" />
+      </label>
+      <label class="field">
+        <span class="field__label">Confirm password</span>
+        <input class="input" type="password" name="confirmPassword" minlength="6" required placeholder="Re-enter your password" />
+      </label>
+      <button type="submit" class="btn btn--primary btn--block">Sign up</button>
+    </form>
+    <p class="auth__foot">Already have an account? <a href="/login">Log in</a></p>
+  </div>
+</div>

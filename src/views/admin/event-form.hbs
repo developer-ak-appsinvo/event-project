@@ -1,0 +1,77 @@
+<a href="/admin" class="back-link reveal">← Back to dashboard</a>
+
+<div class="auth reveal">
+  <div class="auth__card auth__card--wide">
+    <h1 class="auth__title">{{#if (eq mode 'edit')}}Edit event{{else}}Create a new event{{/if}}</h1>
+    <p class="auth__sub">{{#if (eq mode 'edit')}}Update the details below.{{else}}Fill in the details to publish an event.{{/if}}</p>
+
+    {{> flash error=error}}
+
+    <form method="POST" action="{{action}}" class="form" enctype="multipart/form-data">
+      <label class="field">
+        <span class="field__label">Title</span>
+        <input class="input" type="text" name="title" value="{{values.title}}" required minlength="3" placeholder="Tech Conference 2026" />
+      </label>
+
+      <label class="field">
+        <span class="field__label">Description</span>
+        <textarea class="input" name="description" rows="4" required minlength="10" placeholder="What is this event about?">{{values.description}}</textarea>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Event image {{#if (eq mode 'edit')}}(leave empty to keep current){{else}}(optional){{/if}}</span>
+        {{#if values.image}}
+          <img src="{{values.image}}" alt="Current image" class="img-preview" />
+        {{/if}}
+        <input class="input input--file" type="file" name="image" accept="image/png,image/jpeg,image/webp,image/gif" />
+        <span class="field__hint">JPG, PNG, WEBP or GIF · up to 3 MB</span>
+      </label>
+
+      <div class="form-row">
+        <label class="field">
+          <span class="field__label">Category</span>
+          <input class="input" type="text" name="category" value="{{values.category}}" required placeholder="conference" />
+        </label>
+        <label class="field">
+          <span class="field__label">Venue</span>
+          <input class="input" type="text" name="venue" value="{{values.venue}}" required placeholder="Grand Hall" />
+        </label>
+      </div>
+
+      <div class="form-row">
+        <label class="field">
+          <span class="field__label">Starts at</span>
+          <input class="input" type="datetime-local" name="startsAt" value="{{values.startsAt}}" required />
+        </label>
+        <label class="field">
+          <span class="field__label">Ends at</span>
+          <input class="input" type="datetime-local" name="endsAt" value="{{values.endsAt}}" required />
+        </label>
+      </div>
+
+      <div class="form-row">
+        <label class="field">
+          <span class="field__label">Total seats</span>
+          <input class="input" type="number" name="totalSeats" min="1" value="{{values.totalSeats}}" required placeholder="200" />
+        </label>
+        <label class="field">
+          <span class="field__label">Price (USD)</span>
+          <input class="input" type="number" name="price" min="0" step="0.01" value="{{values.price}}" required placeholder="49.99" />
+        </label>
+        <label class="field">
+          <span class="field__label">Status</span>
+          <select class="input" name="status">
+            {{#each statuses}}
+              <option value="{{this}}" {{selected this ../values.status}}>{{this}}</option>
+            {{/each}}
+          </select>
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn--primary">{{#if (eq mode 'edit')}}Save changes{{else}}Create event{{/if}}</button>
+        <a href="/admin" class="btn btn--ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>

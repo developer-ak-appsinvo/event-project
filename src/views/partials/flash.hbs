@@ -1,0 +1,10 @@
+{{#if error}}
+  <div class="flash flash--error" role="alert">
+    <span class="flash__icon">!</span><span>{{error}}</span>
+  </div>
+{{/if}}
+{{#if success}}
+  <div class="flash flash--success" role="status">
+    <span class="flash__icon">✓</span><span>{{success}}</span>
+  </div>
+{{/if}}

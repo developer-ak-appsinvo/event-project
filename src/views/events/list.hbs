@@ -1,0 +1,79 @@
+<section class="hero reveal">
+  <h1 class="hero__title">Discover &amp; book <span class="grad">amazing events</span></h1>
+  <p class="hero__subtitle">{{number total}} event(s) waiting for you. Filter, explore, and grab your seats.</p>
+</section>
+
+<form class="filters reveal" method="GET" action="/events">
+  <div class="filters__group">
+    <input type="text" name="search" value="{{filters.search}}" placeholder="Search by title…" class="input" />
+  </div>
+  <div class="filters__group">
+    <select name="category" class="input">
+      <option value="">All categories</option>
+      {{#each categories}}
+        <option value="{{this}}" {{selected this ../filters.category}}>{{this}}</option>
+      {{/each}}
+    </select>
+  </div>
+  <div class="filters__group">
+    <select name="status" class="input">
+      <option value="">Any status</option>
+      {{#each statuses}}
+        <option value="{{this}}" {{selected this ../filters.status}}>{{this}}</option>
+      {{/each}}
+    </select>
+  </div>
+  <button type="submit" class="btn btn--primary">Apply</button>
+  <a href="/events" class="btn btn--ghost">Reset</a>
+</form>
+
+{{#if events.length}}
+  <div class="grid">
+    {{#each events}}
+      <article class="card reveal" style="--delay: {{stagger @index}}">
+        <a href="/events/{{_id}}" class="card__media {{#unless image}}card__media--empty{{/unless}}">
+          {{#if image}}<img src="{{image}}" alt="{{title}}" loading="lazy" />{{else}}<span class="card__media-ico">🎟️</span>{{/if}}
+        </a>
+        <div class="card__top">
+          <span class="badge badge--cat">{{category}}</span>
+          <span class="card__top-right">
+            {{#if ../isAdmin}}<a href="/admin/events/{{_id}}/edit" class="card__edit" title="Edit event">✏️</a>{{/if}}
+            {{> statusBadge status=status}}
+          </span>
+        </div>
+        <h3 class="card__title">{{title}}</h3>
+        <p class="card__desc">{{truncate description 100}}</p>
+        <ul class="card__meta">
+          <li><span class="ico">📅</span>{{formatDate startsAt}}</li>
+          <li><span class="ico">📍</span>{{venue}}</li>
+          <li><span class="ico">🏷️</span>{{currency price}}</li>
+        </ul>
+        <div class="seatbar" title="{{availableSeats}} of {{totalSeats}} seats left">
+          <div class="seatbar__fill" style="--pct: {{occupancy bookedSeats totalSeats}}%"></div>
+        </div>
+        <div class="card__foot">
+          <span class="seats-left">{{number availableSeats}} / {{number totalSeats}} seats left</span>
+          <a href="/events/{{_id}}" class="btn btn--primary btn--sm">View</a>
+        </div>
+      </article>
+    {{/each}}
+  </div>
+
+  {{#if (gt meta.totalPages 1)}}
+  <nav class="pagination reveal" aria-label="Pagination">
+    {{#if prevPage}}
+      <a class="page-btn" href="/events?page={{prevPage}}&search={{filters.search}}&category={{filters.category}}&status={{filters.status}}">← Prev</a>
+    {{else}}<span class="page-btn is-disabled">← Prev</span>{{/if}}
+    <span class="page-info">Page {{meta.page}} of {{meta.totalPages}}</span>
+    {{#if nextPage}}
+      <a class="page-btn" href="/events?page={{nextPage}}&search={{filters.search}}&category={{filters.category}}&status={{filters.status}}">Next →</a>
+    {{else}}<span class="page-btn is-disabled">Next →</span>{{/if}}
+  </nav>
+  {{/if}}
+{{else}}
+  <div class="empty reveal">
+    <div class="empty__art">🗓️</div>
+    <h3>No events found</h3>
+    <p>Try adjusting your filters or check back soon.</p>
+  </div>
+{{/if}}

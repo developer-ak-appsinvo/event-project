@@ -1,0 +1,32 @@
+<section class="confirm reveal">
+  <div class="confirm__badge">✓</div>
+  <h1 class="confirm__title">
+    {{#if (eq booking.status 'confirmed')}}Booking confirmed!{{else}}Booking {{booking.status}}{{/if}}
+  </h1>
+  <p class="confirm__sub">Reference <strong>#{{reference}}</strong></p>
+
+  <div class="ticket">
+    <div class="ticket__main">
+      <h2 class="ticket__event">{{booking.event.title}}</h2>
+      <ul class="ticket__meta">
+        <li><span>📍 Venue</span><strong>{{booking.event.venue}}</strong></li>
+        <li><span>📅 When</span><strong>{{formatDateTime booking.event.startsAt}}</strong></li>
+        <li><span>🎟️ Seats</span><strong>{{booking.seats}}</strong></li>
+        <li><span>💳 Amount</span><strong>{{currency booking.totalPrice}} ({{booking.paymentStatus}})</strong></li>
+        <li><span>Status</span>{{> statusBadge status=booking.status}}</li>
+      </ul>
+    </div>
+    <div class="ticket__qr">
+      <img src="{{qrDataUrl}}" alt="Ticket QR code" />
+      <span class="ticket__qr-note">Scan at entry</span>
+    </div>
+  </div>
+
+  <div class="confirm__actions">
+    {{#if canDownload}}
+      <a href="/bookings/{{booking._id}}/ticket.pdf" class="btn btn--primary">⬇ Download PDF ticket</a>
+    {{/if}}
+    <a href="/bookings" class="btn btn--ghost">My bookings</a>
+    <a href="/events" class="btn btn--ghost">Browse more</a>
+  </div>
+</section>
